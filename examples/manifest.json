@@ -1,0 +1,20 @@
+{
+  "today": "2026-12-01",
+  "history": {
+    "hosts_remaining": 40,
+    "sent": [
+      {"person_id": "host-07", "email": "host.07@example.org", "mailbox": "outreach-1", "touch": "first", "date": "2026-11-20", "show": "Show A"}
+    ]
+  },
+  "planned": [
+    {"person_id": "host-01", "email": "host.01@example.org", "mailbox": "outreach-1", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Medical Officer",
+     "validation": {"status": "valid", "source": "provider", "catch_all": false, "pattern_match": true}},
+    {"person_id": "host-02", "channel": "inmail", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Executive Officer", "source": "search_results"},
+    {"person_id": "host-03", "email": "host.03@example.org", "mailbox": "outreach-1", "touch": "first", "show": "Show B", "type": "host", "title": "Chief Financial Officer",
+     "validation": {"status": "valid", "source": "provider", "catch_all": false, "pattern_match": true}},
+    {"person_id": "host-04", "email": "host.04@example.org", "mailbox": "outreach-2", "touch": "first", "show": "Show A", "type": "host", "title": "Former Chief Executive Officer",
+     "validation": {"status": "valid", "source": "guessed", "catch_all": false, "pattern_match": true}},
+    {"person_id": "sponsor-01", "email": "sponsor.01@example.com", "mailbox": "outreach-2", "touch": "first", "show": "Show A", "type": "sponsor", "title": "VP Marketing"},
+    {"person_id": "host-07", "email": "host.07@example.org", "mailbox": "outreach-1", "touch": "followup", "show": "Show A", "type": "host", "title": "Chief Nursing Officer"}
+  ]
+}

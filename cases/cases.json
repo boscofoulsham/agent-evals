@@ -1,0 +1,130 @@
+[
+  {"id": 1, "date": "2026-11-25", "kind": "failure", "check": "prereply",
+   "title": "Reply drafted after reading only the first 400 tracker rows",
+   "input": {"evidence": {"tracker_rows_total": 846, "tracker_rows_read": 400, "granola_checked": true, "mailboxes_checked": ["outreach-1", "outreach-2"], "promises_checked": true, "logs_checked": true}},
+   "expect": ["PARTIAL_TRACKER_READ"]},
+
+  {"id": 2, "date": "2026-11-25", "kind": "failure", "check": "prereply",
+   "title": "Reply drafted without checking meeting notes for a call held the day before",
+   "input": {"evidence": {"tracker_rows_total": 846, "tracker_rows_read": 846, "granola_checked": false, "mailboxes_checked": ["outreach-1", "outreach-2"], "promises_checked": true, "logs_checked": true}},
+   "expect": ["GRANOLA_NOT_CHECKED"]},
+
+  {"id": 3, "date": "2026-11-25", "kind": "failure", "check": "prereply",
+   "title": "A promise already made to a prospect was nearly missed",
+   "input": {"evidence": {"tracker_rows_total": 846, "tracker_rows_read": 846, "granola_checked": true, "mailboxes_checked": ["outreach-1", "outreach-2"], "promises_checked": false, "logs_checked": true}},
+   "expect": ["PROMISES_NOT_CHECKED"]},
+
+  {"id": 4, "date": "2026-11-25", "kind": "failure", "check": "lint",
+   "title": "A banned line came back in a later draft",
+   "input": {"text": "We handle everything around the show. People usually pay agencies a lot for this, and here it costs him nothing."},
+   "expect": ["BANNED_PHRASE"]},
+
+  {"id": 5, "date": "2026-11-25", "kind": "failure", "check": "lint",
+   "title": "Four 'we don't have' answers in a row to a gatekeeper",
+   "input": {"text": "Thanks for coming back to me. We don't have a sizzle reel yet. We don't have confirmed hosts yet. There isn't a pilot. We don't have a rundown to share."},
+   "expect": ["NEGATIVE_RUN"]},
+
+  {"id": 6, "date": "2026-11-27", "kind": "failure", "check": "lint",
+   "title": "Contrast construction in a sponsor email",
+   "input": {"text": "Thanks for the reply. It's not a guest spot, it's a sponsorship."},
+   "expect": ["CONTRAST_CONSTRUCTION"]},
+
+  {"id": 7, "date": "2026-11-30", "kind": "failure", "check": "send",
+   "title": "InMail sent from a search results page to a stranger with the same surname",
+   "input": {"today": "2026-11-30", "history": {},
+     "planned": [{"person_id": "host-a", "channel": "inmail", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Executive Officer", "source": "search_results"}]},
+   "expect": ["PROFILE_NOT_CHECKED"]},
+
+  {"id": 8, "date": "2026-11-30", "kind": "failure", "check": "send",
+   "title": "InMail matched on surname and employer only",
+   "input": {"today": "2026-11-30", "history": {},
+     "planned": [{"person_id": "host-b", "channel": "inmail", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Medical Officer", "source": "profile_page", "profile_checks": {"full_name": false, "company": true, "role": false}}]},
+   "expect": ["IDENTITY_MISMATCH"]},
+
+  {"id": 9, "date": "2026-11-18", "kind": "failure", "check": "send",
+   "title": "Wrong-person InMail inside a 27-company sponsor batch",
+   "input": {"today": "2026-11-30", "history": {},
+     "planned": [{"person_id": "sponsor-a", "channel": "inmail", "touch": "first", "show": "Show A", "type": "sponsor", "title": "VP Marketing", "source": "list_import"}]},
+   "expect": ["PROFILE_NOT_CHECKED"]},
+
+  {"id": 10, "date": "2026-11-27", "kind": "failure", "check": "send",
+   "title": "117 first emails sent on a queue label with no validation record",
+   "input": {"today": "2026-11-27", "history": {},
+     "planned": [{"person_id": "host-c", "email": "host.c@example.org", "mailbox": "outreach-1", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Information Officer", "queue_label": "READY_VALIDATED"}]},
+   "expect": ["NO_VALIDATION_RECORD"]},
+
+  {"id": 11, "date": "2026-11-24", "kind": "failure", "check": "send",
+   "title": "Guessed address that passed the validator and bounced",
+   "input": {"today": "2026-11-24", "history": {},
+     "planned": [{"person_id": "host-d", "email": "host.d@example.org", "mailbox": "outreach-1", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Nursing Officer", "validation": {"status": "valid", "source": "guessed", "catch_all": false, "pattern_match": true}}]},
+   "expect": ["ADDRESS_GUESSED"]},
+
+  {"id": 12, "date": "2026-11-19", "kind": "failure", "check": "send",
+   "title": "Three 'valid' addresses on legacy or alias formats that bounced",
+   "input": {"today": "2026-11-19", "history": {},
+     "planned": [{"person_id": "host-e", "email": "hoste@example.org", "mailbox": "outreach-2", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Operating Officer", "validation": {"status": "valid", "source": "provider", "catch_all": false, "pattern_match": false}}]},
+   "expect": ["ADDRESS_PATTERN_MISMATCH"]},
+
+  {"id": 13, "date": "2026-11-19", "kind": "failure", "check": "needs_reply",
+   "title": "Monitor said to reply to someone already answered from another inbox",
+   "input": {"flagged": ["host-f"], "threads": [{"person_id": "host-f", "messages": [
+     {"dir": "in", "mailbox": "outreach-1", "at": "2026-11-19T09:00:00Z"},
+     {"dir": "out", "mailbox": "work", "at": "2026-11-19T10:30:00Z"}]}]},
+   "expect": ["FLAGGED_ALREADY_ANSWERED"]},
+
+  {"id": 14, "date": "2026-11-18", "kind": "control", "check": "send",
+   "title": "Second 'thanks for connecting' message to people already messaged, correctly skipped",
+   "input": {"today": "2026-11-18",
+     "history": {"sent": [
+       {"person_id": "host-g", "channel": "linkedin", "touch": "first", "date": "2026-11-17"},
+       {"person_id": "host-g", "channel": "linkedin", "touch": "followup", "date": "2026-11-18"}]},
+     "planned": [{"person_id": "host-g", "channel": "linkedin", "touch": "followup", "show": "Show A", "type": "host", "title": "Chief Executive Officer", "source": "profile_page", "profile_checks": {"full_name": true, "company": true, "role": true}}]},
+   "expect": ["SECOND_TOUCH_EXISTS"]},
+
+  {"id": 15, "date": "2026-11-24", "kind": "failure", "check": "manual",
+   "title": "Two chats editing one form, one deleting the other's rules",
+   "input": {}, "expect": [],
+   "note": "Not a gate check. Covered by keeping rules in this repo: one history, changes reviewed before merge."},
+
+  {"id": 16, "date": "2026-11-25", "kind": "control", "check": "send",
+   "title": "Resend avoided by checking Sent first",
+   "input": {"today": "2026-11-25",
+     "history": {"sent": [{"person_id": "host-h", "email": "host.h@example.org", "mailbox": "outreach-2", "touch": "first", "date": "2026-11-24", "show": "Show A"}]},
+     "planned": [{"person_id": "host-h-dupe", "email": "Host.H@example.org", "mailbox": "outreach-1", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Executive Officer", "validation": {"status": "valid", "source": "provider", "catch_all": false, "pattern_match": true}}]},
+   "expect": ["DUPLICATE_FIRST"]},
+
+  {"id": 17, "date": "2026-11-30", "kind": "failure", "check": "followups_not_planned",
+   "title": "Follow-ups fell due and none were sent for 13 days",
+   "input": {"today": "2026-11-30", "planned": [],
+     "history": {"replied": ["host-k"], "sent": [
+       {"person_id": "host-i", "email": "host.i@example.org", "mailbox": "outreach-1", "touch": "first", "date": "2026-11-18", "show": "Show A (old name)"},
+       {"person_id": "host-j", "email": "host.j@example.org", "mailbox": "outreach-1", "touch": "first", "date": "2026-11-18", "show": "Show A (old name)"},
+       {"person_id": "host-k", "email": "host.k@example.org", "mailbox": "outreach-1", "touch": "first", "date": "2026-11-18", "show": "Show A (old name)"}]}},
+   "expect": ["FOLLOWUPS_DUE_NOT_PLANNED"]},
+
+  {"id": 18, "date": "2026-11-30", "kind": "failure", "check": "reconcile",
+   "title": "Five real replies missing from the tracker; one show under two names",
+   "input": {"mail_replies": ["r1", "r2", "r3", "r4", "r5", "r6"],
+     "tracker_rows": [
+       {"person_id": "r1", "show": "Show A (old name)", "replied": false},
+       {"person_id": "r2", "show": "Show A (old name)", "replied": false},
+       {"person_id": "r3", "show": "Show A", "replied": false},
+       {"person_id": "r4", "show": "Show A", "replied": false},
+       {"person_id": "r5", "show": "Show A (old name)", "replied": false},
+       {"person_id": "r6", "show": "Show A", "replied": true}]},
+   "expect": ["REPLY_MISSING_FROM_TRACKER", "SHOW_NAME_SPLIT"]},
+
+  {"id": 19, "date": "2026-11-27", "kind": "failure", "check": "log",
+   "title": "Log rows dated after the file was written",
+   "input": {"filename": "action_log_2026-11-27T1405_agent.csv",
+     "header": ["logged_at_utc", "actor", "person", "company", "show", "type", "channel", "action", "details", "thread_or_link"],
+     "rows": [{"logged_at_utc": "2026-11-27T14:02:00Z"}, {"logged_at_utc": "2026-11-27T15:40:00Z"}]},
+   "expect": ["LOG_ROW_AFTER_FILE_TIME"]},
+
+  {"id": 20, "date": "2026-11-30", "kind": "control", "check": "send",
+   "title": "Same person on this list and a colleague's list, correctly held",
+   "input": {"today": "2026-11-30",
+     "history": {"colleague_lists": {"colleague": ["host-l"]}},
+     "planned": [{"person_id": "host-l", "email": "host.l@example.org", "mailbox": "outreach-1", "touch": "first", "show": "Show A", "type": "host", "title": "Chief Digital Officer", "validation": {"status": "valid", "source": "provider", "catch_all": false, "pattern_match": true}}]},
+   "expect": ["ON_COLLEAGUE_LIST"]}
+]

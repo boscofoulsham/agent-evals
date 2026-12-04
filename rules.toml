@@ -1,0 +1,51 @@
+# The limits the agents work under, as data instead of prose.
+# Each rule carries where it came from. PROPOSED = came out of the
+# 16-30 Nov 2026 audit and has not been an instruction before.
+
+[scope]
+live_shows = ["Show A"]          # owner ruling, 30 Nov 2026: one show only
+# sponsors only once hosts are exhausted (owner ruling, 30 Nov 2026):
+# the gate blocks sponsor sends while history.hosts_remaining > 0
+
+[scope.show_aliases]
+"Show A (old name)" = "Show A"     # renamed 26 Nov 2026; same show
+
+[email]
+daily_cap_per_mailbox = 75                    # rulebook v6
+followup_after_working_days = 5               # rulebook v6 section 4
+holidays = ["2026-11-26", "2026-11-27"]       # rulebook v6 section 4
+blocked_address_sources = ["guessed"]         # PROPOSED (case 11)
+block_catch_all = true                        # PROPOSED (case 11)
+require_pattern_match = true                  # PROPOSED (case 12)
+
+[host]
+excluded_title_words = ["former", "emeritus", "retired"]   # owner ruling, 30 Nov 2026
+
+[linkedin]
+required_profile_checks = ["full_name", "company", "role"] # owner ruling, 30 Nov 2026
+blocked_sources = ["search_results"]                       # owner ruling, 30 Nov 2026
+
+[reply]
+required_mailboxes = ["outreach-1", "outreach-2"]          # owner ruling, 25 Nov 2026
+
+[text]
+max_negative_run = 1
+banned_phrases = [
+  "costs him nothing", "costs her nothing", "costs you nothing",
+  "i hope this finds you well", "totally understand",
+  "it stuck with me", "what that could look like",
+]
+banned_words = [
+  "exactly", "truly", "incredible", "resonated", "impressive", "genuinely",
+  "delve", "leverage", "seamless", "game-changer", "basically",
+]
+launch_date_patterns = [                                    # owner ruling, 27 Nov 2026
+  "aiming to launch",
+  "launch(?:ing)? in (?:january|february|march|april|may|june|july|august|september|october|november|december)",
+  "early next year",
+]
+
+[logs]
+header = ["logged_at_utc", "actor", "person", "company", "show", "type", "channel", "action", "details", "thread_or_link"]
+filename_time_regex = "_(\\d{4}-\\d{2}-\\d{2})T(\\d{2})(\\d{2})_"
+tolerance_minutes = 5
